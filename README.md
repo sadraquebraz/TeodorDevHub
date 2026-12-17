@@ -6,8 +6,8 @@ Painel desktop para a rotina diária de desenvolvimento: tarefas e horas do Jira
 
 ## Recursos
 
-- **Jira Cloud**: suas tarefas, horas lançadas hoje contra a meta, lançamento de horas (inclusive em tarefa de outra pessoa), criar e assumir tarefas.
-- **Pull requests**: GitHub ou Bitbucket Cloud. Mostra status de revisão, CI e último commit, e avisa quando o estado muda.
+- **Jira Cloud**: suas tarefas, horas lançadas hoje contra a meta, lançamento de horas (inclusive em tarefa de outra pessoa), criar e assumir tarefas, e cronômetro por tarefa (Play, Pausa e Parar) que lança o tempo no Jira com descrição.
+- **Pull requests**: GitHub ou Bitbucket Cloud. Mostra status de revisão, CI e último commit, e avisa quando o estado muda. No Bitbucket, mostra se um pedido de alteração ainda está pendente ou já foi respondido.
 - **Builds**: GitHub Actions ou TeamCity, com o resultado da última execução.
 - **Google Calendar**: compromissos do dia e destaque do próximo evento.
 - **Bandeja do Windows**: ícone com menu de ações rápidas. Fechar a janela mantém o monitoramento ativo.
@@ -180,9 +180,11 @@ src/main/java/com/devhub/
 │   ├── BuildService          # Builds do GitHub Actions
 │   ├── TeamCityService       # Builds do TeamCity (REST 2023.11)
 │   ├── GoogleCalendarService # Calendar API v3 + OAuth 2.0
-│   └── MonitorService        # Consultas periódicas e detecção de mudanças
+│   ├── MonitorService        # Consultas periódicas e detecção de mudanças
+│   ├── ParallelMap           # Buscas de build em paralelo (até 8 ao mesmo tempo)
+│   └── ReplyTracker          # Conversas de PR: pedido pendente ou respondido
 ├── notification/             # Bandeja e notificações do sistema
-└── ui/                       # Controllers, diálogos e ThemeManager
+└── ui/                       # Controllers, diálogos, ThemeManager e TaskTimer (cronômetro)
 src/main/resources/
 ├── fxml/                     # main.fxml, settings.fxml, splash.fxml
 ├── css/                      # theme-base.css e css/themes/theme-*.css
@@ -192,9 +194,10 @@ src/main/resources/
 
 ## Observações
 
-- **Atualização**: o monitor roda a cada N minutos (Configurações › Rotina). O botão **Atualizar** força uma consulta imediata.
+- **Atualização**: o monitor roda a cada N minutos (Configurações › Rotina). O botão **Atualizar** força uma consulta imediata. Cada ciclo normalmente leva menos de um minuto, e a janela principal só abre depois da primeira carga (limite de três minutos).
+- **Cronômetro**: o tempo fica na memória. Se o Teodor fechar com um cronômetro rodando, o tempo se perde.
 - **Primeira detecção**: um PR ou build visto pela primeira vez só é registrado. Notificações começam nas mudanças seguintes.
-- **Limites**: as consultas leem a primeira página de resultados (até 100 itens).
+- **Limites**: as consultas leem a primeira página de resultados (até 100 itens). As conversas de PR são lidas só nos PRs com alteração pedida, e apenas no Bitbucket.
 
 ## Créditos
 

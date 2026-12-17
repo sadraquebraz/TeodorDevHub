@@ -72,8 +72,12 @@ public class TeamCityService implements BuildProvider {
 
     @Override
     public List<BuildItem> fetchAll() {
-        List<BuildItem> items = new ArrayList<>();
-        for (Project project : projects) {
+        // Cada projeto é independente: as chamadas por projeto rodam em paralelo (ver ParallelMap).
+        return ParallelMap.map(projects, this::fetchOne);
+    }
+
+    private BuildItem fetchOne(Project project) {
+        {
             JsonNode latest = client.get("/builds?locator=buildType:(id:" + project.buildTypeId() + "),count:1");
             JsonNode build = latest == null ? null : latest.path("build").path(0);
 
@@ -105,10 +109,9 @@ public class TeamCityService implements BuildProvider {
                 }
             }
 
-            items.add(new BuildItem(project.name(), project.buildTypeId(),
-                    publishId == null ? "" : publishId, state, runNumber, releaseTag, runUrl));
+            return new BuildItem(project.name(), project.buildTypeId(),
+                    publishId == null ? "" : publishId, state, runNumber, releaseTag, runUrl);
         }
-        return items;
     }
 
     /**

@@ -31,7 +31,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class MainApp extends Application {
 
     /** Tempo máximo de espera pela primeira carga; passado isso a janela principal abre mesmo assim. */
-    private static final Duration MAX_SPLASH_WAIT = Duration.seconds(60);
+    private static final Duration MAX_SPLASH_WAIT = Duration.seconds(180);
     /** Tempo que a tela de abertura fica com a barra cheia, antes de abrir a janela principal. */
     private static final Duration SPLASH_HOLD = Duration.seconds(1.0);
     /** Tempo mínimo total com a tela de abertura visível. */

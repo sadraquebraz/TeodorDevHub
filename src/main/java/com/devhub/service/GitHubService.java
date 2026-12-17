@@ -88,7 +88,9 @@ public class GitHubService implements PullRequestProvider {
                         ciStatus(repo, sha),
                         pr.path("html_url").asText(),
                         lastCommit,
-                        review.requestedBy()));
+                        review.requestedBy(),
+                        // Threads de comentários ainda não são lidas no GitHub (só no Bitbucket).
+                        com.devhub.model.Models.ReplyStatus.NONE));
             }
         }
         return result;

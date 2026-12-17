@@ -9,6 +9,7 @@ import com.devhub.model.Models.CommitInfo;
 import com.devhub.model.Models.DashboardSnapshot;
 import com.devhub.model.Models.PrStatus;
 import com.devhub.model.Models.PullRequestItem;
+import com.devhub.model.Models.ReplyStatus;
 import com.devhub.model.Models.TaskItem;
 import com.devhub.model.Models.WorkRequest;
 import com.devhub.model.TimeFormat;
@@ -27,9 +28,17 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.Tooltip;
+import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Callback;
+import javafx.util.Duration;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.scene.control.Button;
+import javafx.event.EventTarget;
+import javafx.scene.Node;
 
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -38,7 +47,9 @@ import java.nio.file.StandardCopyOption;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
@@ -61,6 +72,15 @@ public class MainController {
     @FXML private TableColumn<TaskItem, String> colTitle;
     @FXML private TableColumn<TaskItem, String> colTaskStatus;
     @FXML private TableColumn<TaskItem, String> colHours;
+    @FXML private TableColumn<TaskItem, TaskItem> colTimer;
+    /** Cronômetros das tarefas, por chave. Ficam só na memória: se o Teodor fechar, o tempo é perdido. */
+    private final Map<String, TaskTimer> timers = new LinkedHashMap<>();
+    /** Atualiza o relógio da coluna a cada segundo, só enquanto houver cronômetros. */
+    private final Timeline timerClock = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
+        if (!timers.isEmpty()) {
+            tblTasks.refresh();
+        }
+    }));
 
     @FXML private TableView<PullRequestItem> tblPrs;
     @FXML private TableColumn<PullRequestItem, String> colPrRepo;
@@ -70,6 +90,7 @@ public class MainController {
     @FXML private TableColumn<PullRequestItem, CiStatus> colPrCi;
     @FXML private TableColumn<PullRequestItem, String> colPrCommit;
     @FXML private TableColumn<PullRequestItem, String> colPrRequestedBy;
+    @FXML private TableColumn<PullRequestItem, ReplyStatus> colPrReply;
 
     @FXML private TableView<BuildItem> tblBuilds;
     @FXML private TableColumn<BuildItem, String> colBuildProject;
@@ -98,10 +119,15 @@ public class MainController {
         colTaskStatus.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().status()));
         colHours.setCellValueFactory(c -> new SimpleStringProperty(
                 c.getValue().secondsToday() > 0 ? TimeFormat.format(c.getValue().secondsToday()) : "—"));
+        colTimer.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue()));
+        colTimer.setCellFactory(timerCell());
+        timerClock.setCycleCount(Timeline.INDEFINITE);
+        timerClock.play();
         tblTasks.setItems(tasks);
         tblTasks.setOnMouseClicked(e -> {
             TaskItem selected = tblTasks.getSelectionModel().getSelectedItem();
-            if (e.getClickCount() == 2 && selected != null) {
+            // Clique em botão da coluna de cronômetro não deve abrir a tarefa no Jira.
+            if (e.getClickCount() == 2 && selected != null && !isInsideButton(e.getTarget())) {
                 String url = jiraIssueUrl(selected.key());
                 if (url != null) {
                     openUrl(url);
@@ -119,6 +145,8 @@ public class MainController {
         colPrCommit.setCellValueFactory(c -> new SimpleStringProperty(formatCommit(c.getValue().lastCommit())));
         colPrRequestedBy.setCellValueFactory(c -> new SimpleStringProperty(
                 c.getValue().requestedBy().isBlank() ? "—" : c.getValue().requestedBy()));
+        colPrReply.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().reply()));
+        colPrReply.setCellFactory(replyCell());
         tblPrs.setItems(pullRequests);
         tblPrs.setOnMouseClicked(e -> {
             PullRequestItem selected = tblPrs.getSelectionModel().getSelectedItem();
@@ -201,6 +229,97 @@ public class MainController {
         services.monitor().refreshNow();
     }
 
+    /** Célula com relógio e botões Play, Pausa e Parar. Os botões dependem do estado do cronômetro. */
+    private Callback<TableColumn<TaskItem, TaskItem>, TableCell<TaskItem, TaskItem>> timerCell() {
+        return column -> new TableCell<>() {
+            private final Label clock = new Label();
+            private final Button play = new Button("Play");
+            private final Button pause = new Button("Pausa");
+            private final Button stop = new Button("Parar");
+            private final HBox box = new HBox(6, clock, play, pause, stop);
+
+            {
+                clock.setMinWidth(70);
+                clock.getStyleClass().add("muted");
+                play.getStyleClass().add("btn-secondary");
+                pause.getStyleClass().add("btn-secondary");
+                stop.getStyleClass().add("btn-secondary");
+                play.setOnAction(e -> onTimerPlay(getItem().key(), getItem().summary()));
+                pause.setOnAction(e -> onTimerPause(getItem().key()));
+                stop.setOnAction(e -> onTimerStop(getItem().key()));
+            }
+
+            @Override
+            protected void updateItem(TaskItem task, boolean empty) {
+                super.updateItem(task, empty);
+                if (empty || task == null) {
+                    setGraphic(null);
+                    return;
+                }
+                TaskTimer timer = timers.get(task.key());
+                boolean running = timer != null && timer.isRunning();
+                clock.setText(timer == null ? "—" : TaskTimer.clock(timer.elapsedSeconds()));
+                play.setDisable(running);
+                pause.setDisable(!running);
+                stop.setDisable(timer == null);
+                setGraphic(box);
+            }
+        };
+    }
+
+    private void onTimerPlay(String key, String summary) {
+        // Um cronômetro por vez: ao iniciar outro, os demais são pausados.
+        timers.values().forEach(TaskTimer::pause);
+        timers.computeIfAbsent(key, k -> new TaskTimer(k, summary)).start();
+        tblTasks.refresh();
+    }
+
+    private void onTimerPause(String key) {
+        TaskTimer timer = timers.get(key);
+        if (timer != null) {
+            timer.pause();
+        }
+        tblTasks.refresh();
+    }
+
+    /** Para o cronômetro, pergunta se deve atribuir o tempo e abre o lançamento com descrição obrigatória. */
+    private void onTimerStop(String key) {
+        TaskTimer timer = timers.get(key);
+        if (timer == null) {
+            return;
+        }
+        timer.pause();
+        tblTasks.refresh();
+        long billable = timer.billableSeconds();
+        String message = "Cronômetro de " + key + ": " + TaskTimer.clock(timer.elapsedSeconds())
+                + ". Serão lançados " + TimeFormat.format(billable) + " (arredondado para cima ao minuto).\n\n"
+                + "Deseja atribuir esse tempo à tarefa no Jira?";
+        if (!Async.confirm(owner(), "Parar cronômetro", message, "Atribuir", "Descartar")) {
+            timers.remove(key);
+            tblTasks.refresh();
+            lblStatus.setText("Tempo de " + key + " descartado.");
+            return;
+        }
+        WorklogDialog.showTimed(owner(), services, key, billable).ifPresentOrElse(
+                request -> submitWork(request, () -> {
+                    timers.remove(key);
+                    tblTasks.refresh();
+                }),
+                () -> lblStatus.setText("Lançamento cancelado. O cronômetro de " + key + " continua parado."));
+    }
+
+    private static boolean isInsideButton(EventTarget target) {
+        if (!(target instanceof Node node)) {
+            return false;
+        }
+        for (Node current = node; current != null; current = current.getParent()) {
+            if (current instanceof Button) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @FXML
     public void onLogWork() {
         String selectedKey = Optional.ofNullable(tblTasks.getSelectionModel().getSelectedItem())
@@ -263,12 +382,18 @@ public class MainController {
     }
 
     private void submitWork(WorkRequest request) {
+        submitWork(request, () -> { });
+    }
+
+    /** Envia o lançamento ao Jira; só executa onSuccess se o Jira aceitar. */
+    private void submitWork(WorkRequest request, Runnable onSuccess) {
         lblStatus.setText("Lançando " + TimeFormat.format(request.seconds()) + " em " + request.key() + "...");
         Async.run(() -> {
             services.jira().logWork(request);
             return request;
         }, done -> {
             lblStatus.setText("Lançamento de " + TimeFormat.format(done.seconds()) + " em " + done.key() + " registrado.");
+            onSuccess.run();
             onRefresh();
         }, error -> Async.alertError(owner(), Async.messageOf(error)));
     }
@@ -318,6 +443,60 @@ public class MainController {
                 }
             }
         };
+    }
+
+    /**
+     * Coluna "Resposta do autor": pendente (aviso), respondida (ok) ou sem pedido (muted).
+     * O tooltip mostra o pedido do revisor e a resposta do autor, com datas.
+     */
+    private static Callback<TableColumn<PullRequestItem, ReplyStatus>, TableCell<PullRequestItem, ReplyStatus>> replyCell() {
+        return column -> new TableCell<>() {
+            private final Tooltip tip = new Tooltip();
+
+            @Override
+            protected void updateItem(ReplyStatus reply, boolean empty) {
+                super.updateItem(reply, empty);
+                getStyleClass().removeAll(STATUS_CLASSES);
+                getStyleClass().remove("status-cell");
+                if (empty || reply == null || reply.requestedAt() == null) {
+                    setText(empty || reply == null ? null : "—");
+                    setTooltip(null);
+                    return;
+                }
+                setText(replyText(reply));
+                getStyleClass().addAll("status-cell", reply.awaitingReply() ? "status-warn"
+                        : reply.repliedAt() != null ? "status-ok" : "status-muted");
+                tip.setText(replyTooltip(reply));
+                setTooltip(tip);
+            }
+        };
+    }
+
+    static String replyText(ReplyStatus reply) {
+        if (reply.awaitingReply()) {
+            return "Pendente desde " + whenOf(reply.requestedAt());
+        }
+        return reply.repliedAt() != null ? "Respondida em " + whenOf(reply.repliedAt()) : "Sem resposta";
+    }
+
+    static String replyTooltip(ReplyStatus reply) {
+        StringBuilder text = new StringBuilder();
+        if (reply.requestedAt() != null) {
+            text.append("Pedido de ").append(reply.requestedBy()).append(" em ")
+                    .append(whenOf(reply.requestedAt())).append(":\n").append(reply.requestText());
+        }
+        if (reply.repliedAt() != null) {
+            text.append(reply.requestedAt() != null ? "\n\n" : "")
+                    .append(reply.awaitingReply() ? "Resposta anterior do autor em " : "Resposta do autor em ")
+                    .append(whenOf(reply.repliedAt())).append(":\n").append(reply.replyText());
+        } else if (reply.awaitingReply()) {
+            text.append("\n\nAinda sem resposta do autor.");
+        }
+        return text.toString();
+    }
+
+    private static String whenOf(java.time.Instant instant) {
+        return instant.atZone(ZoneId.systemDefault()).format(COMMIT_DATE);
     }
 
     private static final List<String> STATUS_CLASSES = List.of(

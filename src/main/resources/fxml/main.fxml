@@ -57,9 +57,10 @@
                                 <TableColumn fx:id="colTitle" text="Título" prefWidth="420"/>
                                 <TableColumn fx:id="colTaskStatus" text="Status" prefWidth="160"/>
                                 <TableColumn fx:id="colHours" text="Lançado hoje" prefWidth="130"/>
+                                <TableColumn fx:id="colTimer" text="Cronômetro" prefWidth="330" sortable="false"/>
                             </columns>
                         </TableView>
-                        <Label text="Duplo clique em uma tarefa abre a tarefa no Jira." styleClass="muted"/>
+                        <Label text="Duplo clique em uma tarefa abre a tarefa no Jira. Cronômetro: Play inicia, Pausa suspende, Parar pergunta se o tempo vai para o Jira." styleClass="muted"/>
                     </VBox>
                 </Tab>
 
@@ -75,6 +76,7 @@
                                 <TableColumn fx:id="colPrBranch" text="Branch" prefWidth="200"/>
                                 <TableColumn fx:id="colPrStatus" text="Status" prefWidth="230"/>
                                 <TableColumn fx:id="colPrRequestedBy" text="Pediu alterações" prefWidth="180"/>
+                                <TableColumn fx:id="colPrReply" text="Resposta do autor" prefWidth="210"/>
                                 <TableColumn fx:id="colPrCi" text="CI (build)" prefWidth="130"/>
                                 <TableColumn fx:id="colPrCommit" text="Último commit" prefWidth="260"/>
                             </columns>

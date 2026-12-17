@@ -38,10 +38,23 @@ public final class WorklogDialog {
     }
 
     public static Optional<WorkRequest> show(Window owner, AppServices services, String presetKey, boolean thirdParty) {
+        return show(owner, services, presetKey, thirdParty, null, false);
+    }
+
+    /** Lançamento vindo do cronômetro: tempo já preenchido e descrição obrigatória. */
+    public static Optional<WorkRequest> showTimed(Window owner, AppServices services, String key, long seconds) {
+        return show(owner, services, key, false, TimeFormat.format(seconds), true);
+    }
+
+    static Optional<WorkRequest> show(Window owner, AppServices services, String presetKey, boolean thirdParty,
+                                      String presetTime, boolean requireDescription) {
         Dialog<WorkRequest> dialog = new Dialog<>();
         dialog.initOwner(owner);
-        dialog.setTitle(thirdParty ? "Lançar horas em tarefa de outra pessoa" : "Lançar horas");
-        dialog.setHeaderText(thirdParty
+        dialog.setTitle(requireDescription ? "Registrar tempo do cronômetro"
+                : thirdParty ? "Lançar horas em tarefa de outra pessoa" : "Lançar horas");
+        dialog.setHeaderText(requireDescription
+                ? "Descreva o trabalho realizado. A descrição é registrada no Jira junto com o tempo."
+                : thirdParty
                 ? "Busque por chave (PROJ-456) ou texto. O responsável atual não será alterado."
                 : "Registre o tempo gasto em uma tarefa.");
 
@@ -51,7 +64,7 @@ public final class WorklogDialog {
 
         TextField keyField = new TextField(presetKey == null ? "" : presetKey);
         keyField.setPromptText("PROJ-123");
-        TextField timeField = new TextField();
+        TextField timeField = new TextField(presetTime == null ? "" : presetTime);
         timeField.setPromptText("ex.: 1h 30m, 45m");
         TextArea descField = new TextArea();
         descField.setPromptText("Descrição opcional");
@@ -138,7 +151,7 @@ public final class WorklogDialog {
         // Valida antes de fechar: se houver erro, consome o evento e mantém o diálogo aberto.
         okNode.addEventFilter(ActionEvent.ACTION, event -> {
             try {
-                pending.set(buildRequest(keyField.getText(), timeField.getText(), descField.getText()));
+                pending.set(buildRequest(keyField.getText(), timeField.getText(), descField.getText(), requireDescription));
             } catch (IllegalArgumentException ex) {
                 errorLabel.setText(ex.getMessage());
                 event.consume();
@@ -149,11 +162,19 @@ public final class WorklogDialog {
     }
 
     static WorkRequest buildRequest(String key, String time, String description) {
+        return buildRequest(key, time, description, false);
+    }
+
+    static WorkRequest buildRequest(String key, String time, String description, boolean requireDescription) {
         String normalizedKey = key == null ? "" : key.trim().toUpperCase(Locale.ROOT);
         if (!normalizedKey.matches("[A-Z][A-Z0-9]+-\\d+")) {
             throw new IllegalArgumentException("Chave inválida. Use o formato PROJ-123.");
         }
+        String text = description == null ? "" : description.trim();
+        if (requireDescription && text.isBlank()) {
+            throw new IllegalArgumentException("Descreva o trabalho realizado antes de registrar.");
+        }
         long seconds = TimeFormat.parseToSeconds(time);
-        return new WorkRequest(normalizedKey, seconds, description == null ? "" : description.trim());
+        return new WorkRequest(normalizedKey, seconds, text);
     }
 }

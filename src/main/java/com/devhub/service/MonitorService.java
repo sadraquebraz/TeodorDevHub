@@ -71,7 +71,16 @@ public final class MonitorService {
         for (StepListener listener : stepListeners) {
             listener.onStep(step);
         }
+        // Tempo de cada fonte: do "loading" até o estado final.
+        long now = System.nanoTime();
+        if ("loading".equals(state)) {
+            lapStart = now;
+        } else {
+            System.err.printf("[DevHub]   %s: %.1fs (%s)%n", source, (now - lapStart) / 1e9, state);
+        }
     }
+
+    private long lapStart = System.nanoTime();
 
     /** Estado final de uma fonte: erro se novas mensagens de erro surgiram, senão ok ou não configurada. */
     private static String stateOf(boolean configured, List<String> errors, int errorsBefore) {
@@ -93,7 +102,7 @@ public final class MonitorService {
             return t;
         });
         int minutes = Math.max(1, services.config().pollingMinutes);
-        executor.scheduleWithFixedDelay(this::refresh, 0, minutes, TimeUnit.MINUTES);
+        executor.scheduleWithFixedDelay(this::safeRefresh, 0, minutes, TimeUnit.MINUTES);
     }
 
     public synchronized void restart() {
@@ -114,11 +123,25 @@ public final class MonitorService {
             current = executor;
         }
         if (current != null) {
-            current.execute(this::refresh);
+            current.execute(this::safeRefresh);
+        }
+    }
+
+    /**
+     * O ScheduledExecutorService engole exceções de tarefas agendadas sem imprimir nada e, quando uma
+     * escapa, deixa de agendar as próximas execuções. Por isso o ciclo é protegido e o erro registrado.
+     */
+    private void safeRefresh() {
+        try {
+            refresh();
+        } catch (Throwable t) {
+            System.err.println("[DevHub] Falha no ciclo de atualização: " + t);
+            t.printStackTrace();
         }
     }
 
     void refresh() {
+        long startedAt = System.nanoTime();
         AppConfig cfg = services.config();
         List<String> errors = new ArrayList<>();
         DashboardSnapshot previous = last;
@@ -189,6 +212,8 @@ public final class MonitorService {
         DashboardSnapshot snapshot = new DashboardSnapshot(
                 tasks, todaySeconds, prs, builds, agenda, errors, ZonedDateTime.now());
         last = snapshot;
+        System.err.printf("[DevHub] Ciclo concluído em %.1fs: %d tarefas, %d PRs, %d builds, %d eventos, %d alertas%n",
+                (System.nanoTime() - startedAt) / 1e9, tasks.size(), prs.size(), builds.size(), agenda.size(), errors.size());
         for (Listener listener : listeners) {
             listener.onSnapshot(snapshot);
         }

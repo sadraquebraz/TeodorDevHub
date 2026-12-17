@@ -170,7 +170,7 @@ mvn javafx:run</code></pre>
     <tr><td>4 a 7 de 8</td><td>Carga de Jira, pull requests, builds e agenda, com o resultado de cada fonte (✔ ok, ✖ erro, – não configurado)</td></tr>
     <tr><td>8 de 8</td><td>Carga concluída e abertura da janela principal</td></tr>
   </table>
-  <p>A barra nunca ultrapassa o que já foi carregado de verdade: se uma fonte demorar, a barra espera por ela. Se alguma demorar mais de um minuto, a janela principal abre mesmo assim.</p>
+  <p>A barra nunca ultrapassa o que já foi carregado de verdade: se uma fonte demorar, a barra espera por ela. A janela principal só abre depois da primeira carga completa, que normalmente leva menos de um minuto. Se a carga passar de três minutos, a janela abre mesmo assim e as tabelas são preenchidas quando a carga terminar.</p>
 </section>
 
 <section id="painel">
@@ -178,7 +178,7 @@ mvn javafx:run</code></pre>
   <p>A janela principal tem um cabeçalho com a marca, os botões de ação, o total de horas do dia e uma barra de progresso até a meta diária. Abaixo, as abas:</p>
   <table class="grid">
     <tr><th>Aba</th><th>Conteúdo</th></tr>
-    <tr><td>Minhas tarefas</td><td>Tarefas abertas atribuídas a você no Jira. Duplo clique abre a tarefa no navegador.</td></tr>
+    <tr><td>Minhas tarefas</td><td>Tarefas abertas atribuídas a você no Jira. Duplo clique abre a tarefa no navegador. A coluna <em>Cronômetro</em> mede o tempo gasto em cada tarefa (seção 5).</td></tr>
     <tr><td>Pull requests</td><td>PRs abertos (seus e os em que você é revisor), com status, CI e último commit.</td></tr>
     <tr><td>Builds</td><td>Último resultado de cada projeto de build configurado.</td></tr>
     <tr><td>Agenda</td><td>Compromissos do dia e destaque do próximo evento.</td></tr>
@@ -193,6 +193,8 @@ mvn javafx:run</code></pre>
     <tr><td>Ajuda</td><td>Abre este manual no navegador.</td></tr>
     <tr><td>Configurações</td><td>Abre a tela de configurações (seção 9).</td></tr>
   </table>
+  <h3>Atualização automática</h3>
+  <p>O Teodor consulta Jira, PRs, builds e agenda a cada N minutos (padrão: 5, em <em>Configurações › Rotina</em>). Cada ciclo normalmente leva menos de um minuto, e a data de “Atualizado às” muda a cada ciclo. Se uma fonte falhar, a barra de status mostra o erro e as demais continuam sendo atualizadas.</p>
 </section>
 
 <section id="tarefas">
@@ -204,6 +206,24 @@ mvn javafx:run</code></pre>
     <li>Informe um comentário opcional. Ele é enviado ao Jira no formato ADF (texto rico).</li>
     <li>Confirme. O total do dia e a barra de meta são atualizados.</li>
   </ol>
+  <h3>Cronômetro</h3>
+  <p>A coluna <strong>Cronômetro</strong> mede o tempo gasto em cada tarefa, sem precisar lançar na mão:</p>
+  <table class="grid">
+    <tr><th>Botão</th><th>O que faz</th></tr>
+    <tr><td>Play</td><td>Inicia ou retoma o cronômetro da tarefa. Só um cronômetro corre por vez: ao iniciar outro, o anterior é pausado.</td></tr>
+    <tr><td>Pausa</td><td>Suspende a contagem. O tempo acumulado é mantido.</td></tr>
+    <tr><td>Parar</td><td>Encerra a medição e pergunta se o tempo deve ser atribuído à tarefa.</td></tr>
+  </table>
+  <ol class="steps">
+    <li>Ao clicar em <strong>Parar</strong>, escolha <strong>Atribuir</strong> para lançar no Jira ou <strong>Descartar</strong> para apagar o tempo.</li>
+    <li>Atribuir abre o lançamento com o tempo já preenchido. O tempo é arredondado para cima, ao minuto, com mínimo de 1 minuto.</li>
+    <li>A <strong>descrição do trabalho é obrigatória</strong>. Ela é enviada ao Jira junto com o tempo.</li>
+    <li>Se você cancelar o lançamento, o cronômetro continua parado, e você pode parar de novo para tentar outra vez.</li>
+  </ol>
+  <div class="callout">
+    <strong>Atenção</strong>
+    O cronômetro fica só na memória. Se o Teodor for fechado com um cronômetro rodando, esse tempo se perde.
+  </div>
   <h3>Meta diária</h3>
   <p>A meta é definida em <em>Configurações › Rotina</em> (padrão: 8 horas). A barra mostra o quanto do dia já foi lançado. O total considera apenas os worklogs do seu usuário criados hoje.</p>
   <h3>Adicionar ou assumir tarefa</h3>
@@ -235,6 +255,15 @@ mvn javafx:run</code></pre>
   <p>Mostra o resultado das verificações do último commit: <span class="badge b-ok">sucesso</span>, <span class="badge b-danger">falha</span>, <span class="badge b-warn">em andamento</span> ou cinza para desconhecido.</p>
   <h3>Último commit</h3>
   <p>Data, hora e autor do último commit do PR. Permite ver rapidamente se houve atualização depois de uma revisão.</p>
+  <h3>Resposta do autor</h3>
+  <p>Para PRs com alterações solicitadas, ou atualizados depois do pedido, o Teodor lê as conversas de comentários do Bitbucket e mostra a situação de cada pedido:</p>
+  <table class="grid">
+    <tr><th>Texto na coluna</th><th>Significado</th></tr>
+    <tr><td><span class="badge b-warn">Pendente desde dd/mm hh:mm</span></td><td>O último comentário da conversa é de um revisor, e o autor ainda não respondeu.</td></tr>
+    <tr><td><span class="badge b-ok">Respondida em dd/mm hh:mm</span></td><td>O autor respondeu depois do último pedido.</td></tr>
+    <tr><td>—</td><td>Não há pedido de alteração, ou o PR é do GitHub, que ainda não é lido.</td></tr>
+  </table>
+  <p>Passe o mouse sobre o texto para ver o pedido completo, com quem pediu e quando, e a resposta do autor. Se houver pendência, o tooltip também mostra a última resposta anterior, para dar contexto. A coluna <em>Status</em> continua mostrando o estado de revisão do Bitbucket, então “Alterações solicitadas” pode aparecer junto com “Respondida”.</p>
   <div class="callout">
     <strong>Notificações</strong>
     Mudanças de estado dos PRs podem gerar notificações do Windows, exibidas pelo ícone da bandeja.
@@ -249,6 +278,7 @@ mvn javafx:run</code></pre>
     <li><strong>TeamCity:</strong> linha no formato <code>Nome;buildTypeId</code> ou <code>Nome;buildTypeId;publicacaoBuildTypeId</code>. O botão <strong>Importar todas do TeamCity</strong> preenche a lista com todas as configurações do servidor, sem apagar o que já existe.</li>
   </ul>
   <p>Estados possíveis: <span class="badge b-ok">sucesso</span>, <span class="badge b-danger">falha</span>, <span class="badge b-warn">em execução ou na fila</span> e cinza para desconhecido.</p>
+  <p>As consultas de build rodam em paralelo, até 8 ao mesmo tempo, o que reduz o tempo de cada atualização. A lista de resultados continua a mesma.</p>
 </section>
 
 <section id="agenda">
@@ -339,6 +369,8 @@ mvn javafx:run</code></pre>
     <tr><td>Uma fonte fica como “–” na abertura</td><td>Não configurada.</td><td>Preencha a seção correspondente em Configurações.</td></tr>
     <tr><td>Uma fonte fica como “✖”</td><td>Erro de conexão ou credencial.</td><td>Use o botão de teste da seção. A mensagem indica a causa.</td></tr>
     <tr><td>Configurações “sumiram”</td><td>Arquivo sobrescrito por uma instância antiga do app.</td><td>Feche todas as instâncias do Teodor e confira o <code>config.json.bak</code>.</td></tr>
+    <tr><td>Abas vazias logo ao abrir</td><td>A primeira carga ainda não terminou.</td><td>Aguarde a barra da abertura chegar a 8 de 8. As abas são preenchidas assim que a carga termina.</td></tr>
+    <tr><td>Tempo do cronômetro sumiu</td><td>O Teodor foi fechado com o cronômetro rodando. O tempo não é salvo.</td><td>Lance o tempo manualmente em <strong>Lançar horas</strong>.</td></tr>
     <tr><td>Ícone não aparece na bandeja</td><td>Oculto pelo Windows.</td><td>Abra a seta “^” da barra de tarefas e arraste o ícone para fora.</td></tr>
   </table>
 </section>
@@ -362,6 +394,9 @@ mvn javafx:run</code></pre>
     <tr><td>Mais provedores de build e PR</td><td>Atender outras equipes e ferramentas.</td><td><span class="badge b-info">Ideia</span></td></tr>
     <tr><td>Histórico de horas por semana</td><td>Ver tendências e fechar o timesheet com mais facilidade.</td><td><span class="badge b-info">Ideia</span></td></tr>
     <tr><td>Tokens em armazenamento seguro do Windows</td><td>Remover os tokens em texto simples do arquivo de configurações.</td><td><span class="badge b-info">Ideia</span></td></tr>
+    <tr><td>Leitura de conversas de PR no GitHub</td><td>Mostrar os pedidos de alteração pendentes também para repositórios GitHub.</td><td><span class="badge b-info">Ideia</span></td></tr>
+    <tr><td>Cronômetro que sobrevive ao fechamento</td><td>Guardar o tempo em andamento para lançar depois, mesmo se o Teodor for fechado.</td><td><span class="badge b-info">Ideia</span></td></tr>
+    <tr><td>Busca de PRs em paralelo</td><td>Reduzir o tempo de cada atualização, hoje dominado pelas consultas de PR.</td><td><span class="badge b-info">Ideia</span></td></tr>
     <tr><td>Tela de abertura configurável</td><td>Escolher a duração e a arte da abertura.</td><td><span class="badge b-info">Ideia</span></td></tr>
   </table>
   <div class="callout">

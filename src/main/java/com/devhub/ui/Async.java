@@ -2,6 +2,8 @@ package com.devhub.ui;
 
 import javafx.application.Platform;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.DialogPane;
 import javafx.stage.Window;
 
@@ -43,6 +45,18 @@ public final class Async {
         alert.initOwner(owner);
         applyTheme(alert.getDialogPane());
         alert.showAndWait();
+    }
+
+    /** Pergunta sim/não. Retorna true só se o usuário escolher o botão de confirmação. */
+    public static boolean confirm(Window owner, String title, String message, String yesText, String noText) {
+        ButtonType yes = new ButtonType(yesText, ButtonBar.ButtonData.YES);
+        ButtonType no = new ButtonType(noText, ButtonBar.ButtonData.NO);
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, message, yes, no);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.initOwner(owner);
+        applyTheme(alert.getDialogPane());
+        return alert.showAndWait().filter(button -> button == yes).isPresent();
     }
 
     /** Aplica o tema de cor atual a diálogos. */

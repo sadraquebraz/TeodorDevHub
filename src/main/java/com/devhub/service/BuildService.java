@@ -70,8 +70,12 @@ public class BuildService implements BuildProvider {
 
     @Override
     public List<BuildItem> fetchAll() {
-        List<BuildItem> items = new ArrayList<>();
-        for (BuildProject project : projects) {
+        // Cada projeto é independente: as chamadas por projeto rodam em paralelo (ver ParallelMap).
+        return ParallelMap.map(projects, this::fetchOne);
+    }
+
+    private BuildItem fetchOne(BuildProject project) {
+        {
             JsonNode runs = client.get("/repos/" + project.repo() + "/actions/workflows/"
                     + project.workflow() + "/runs?per_page=1");
             JsonNode run = runs == null ? null : runs.path("workflow_runs").path(0);
@@ -88,9 +92,8 @@ public class BuildService implements BuildProvider {
             JsonNode release = client.get("/repos/" + project.repo() + "/releases/latest");
             String releaseTag = release == null ? null : release.path("tag_name").asText(null);
 
-            items.add(new BuildItem(project.name(), project.repo(), project.workflow(), state, runNumber, releaseTag, runUrl));
+            return new BuildItem(project.name(), project.repo(), project.workflow(), state, runNumber, releaseTag, runUrl);
         }
-        return items;
     }
 
     static BuildState toState(String status, String conclusion) {

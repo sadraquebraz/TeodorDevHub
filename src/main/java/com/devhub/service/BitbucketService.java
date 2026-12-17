@@ -5,6 +5,7 @@ import com.devhub.model.Models.CiStatus;
 import com.devhub.model.Models.CommitInfo;
 import com.devhub.model.Models.PrStatus;
 import com.devhub.model.Models.PullRequestItem;
+import com.devhub.model.Models.ReplyStatus;
 import com.fasterxml.jackson.databind.JsonNode;
 
 import java.net.URLEncoder;
@@ -138,7 +139,34 @@ public class BitbucketService implements PullRequestProvider {
                 ciStatus(repo, commitHash),
                 pr.path("links").path("html").path("href").asText(),
                 lastCommit,
-                review.requestedBy()));
+                review.requestedBy(),
+                // Só busca as threads quando há alteração pedida: é o único caso que a coluna acompanha,
+                // e evita uma chamada extra por PR em cada ciclo.
+                review.status() == PrStatus.CHANGES_REQUESTED || review.status() == PrStatus.UPDATED
+                        ? replyStatus(repo, id, pr.path("author").path("uuid").asText(""))
+                        : ReplyStatus.NONE));
+    }
+
+    /** Threads de comentários do PR: pedidos de alteração de revisores sem resposta do autor. */
+    private ReplyStatus replyStatus(String repo, int id, String authorUuid) {
+        List<ReplyTracker.Comment> comments = new ArrayList<>();
+        for (JsonNode c : pages("/repositories/" + repo + "/pullrequests/" + id + "/comments?pagelen=100")) {
+            if (c.path("deleted").asBoolean()) {
+                continue;
+            }
+            Instant at = CommitInfo.parse(c.path("created_on").asText(""));
+            if (at == null) {
+                continue;
+            }
+            comments.add(new ReplyTracker.Comment(
+                    c.path("id").asLong(),
+                    c.path("parent").path("id").asLong(0),
+                    c.path("user").path("uuid").asText(""),
+                    c.path("user").path("display_name").asText("revisor"),
+                    at,
+                    c.path("content").path("raw").asText("")));
+        }
+        return ReplyTracker.analyze(comments, authorUuid);
     }
 
     /** Data do commit de head do PR e quem o fez (usuário vinculado, ou o nome gravado no commit). */
