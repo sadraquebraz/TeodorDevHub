@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.devhub.ui.MainController" styleClass="root-pane">
+
+    <top>
+        <VBox spacing="14" styleClass="header">
+            <padding>
+                <Insets top="16" right="20" bottom="14" left="20"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <StackPane styleClass="logo-plate">
+                    <ImageView fitHeight="40" preserveRatio="true" pickOnBounds="true">
+                        <image>
+                            <Image url="@../img/teodor-wordmark.png"/>
+                        </image>
+                    </ImageView>
+                </StackPane>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Atualizar" onAction="#onRefresh" styleClass="btn-secondary"/>
+                <Button text="Lançar horas" onAction="#onLogWork" styleClass="btn-primary"/>
+                <Button text="Horas em tarefa de outra pessoa" onAction="#onThirdPartyWork" styleClass="btn-secondary"/>
+                <Button text="Adicionar / assumir tarefa" onAction="#onAssignTask" styleClass="btn-secondary"/>
+                <Button text="Ajuda" onAction="#onHelp" styleClass="btn-secondary"/>
+                <Button text="Configurações" onAction="#onOpenSettings" styleClass="btn-secondary"/>
+            </HBox>
+
+            <VBox spacing="6">
+                <HBox alignment="BASELINE_LEFT" spacing="10">
+                    <Label text="Horas lançadas hoje:" styleClass="muted"/>
+                    <Label fx:id="lblTodayHours" text="0h 00m" styleClass="big-number"/>
+                    <Label fx:id="lblGoal" styleClass="muted"/>
+                </HBox>
+                <ProgressBar fx:id="progressDaily" progress="0.0" maxWidth="Infinity"/>
+            </VBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+            <tabs>
+                <Tab text="Minhas tarefas">
+                    <VBox spacing="8">
+                        <padding>
+                            <Insets top="12" right="12" bottom="12" left="12"/>
+                        </padding>
+                        <TableView fx:id="tblTasks" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colKey" text="Chave" prefWidth="110"/>
+                                <TableColumn fx:id="colTitle" text="Título" prefWidth="420"/>
+                                <TableColumn fx:id="colTaskStatus" text="Status" prefWidth="160"/>
+                                <TableColumn fx:id="colHours" text="Lançado hoje" prefWidth="130"/>
+                            </columns>
+                        </TableView>
+                        <Label text="Duplo clique em uma tarefa abre a tarefa no Jira." styleClass="muted"/>
+                    </VBox>
+                </Tab>
+
+                <Tab text="Pull Requests">
+                    <VBox spacing="8">
+                        <padding>
+                            <Insets top="12" right="12" bottom="12" left="12"/>
+                        </padding>
+                        <TableView fx:id="tblPrs" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colPrRepo" text="Projeto" prefWidth="200"/>
+                                <TableColumn fx:id="colPrTitle" text="Título" prefWidth="380"/>
+                                <TableColumn fx:id="colPrBranch" text="Branch" prefWidth="200"/>
+                                <TableColumn fx:id="colPrStatus" text="Status" prefWidth="230"/>
+                                <TableColumn fx:id="colPrRequestedBy" text="Pediu alterações" prefWidth="180"/>
+                                <TableColumn fx:id="colPrCi" text="CI (build)" prefWidth="130"/>
+                                <TableColumn fx:id="colPrCommit" text="Último commit" prefWidth="260"/>
+                            </columns>
+                        </TableView>
+                        <Label text="Duplo clique em um PR abre o pull request no navegador." styleClass="muted"/>
+                    </VBox>
+                </Tab>
+
+                <Tab text="Builds e versões">
+                    <VBox spacing="8">
+                        <padding>
+                            <Insets top="12" right="12" bottom="12" left="12"/>
+                        </padding>
+                        <TableView fx:id="tblBuilds" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colBuildProject" text="Aplicativo" prefWidth="220"/>
+                                <TableColumn fx:id="colBuildState" text="Geração" prefWidth="180"/>
+                                <TableColumn fx:id="colBuildRun" text="Última versão gerada" prefWidth="180"/>
+                                <TableColumn fx:id="colBuildPublication" text="Publicação" prefWidth="260"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <Tab text="Agenda">
+                    <VBox spacing="10" styleClass="agenda-panel">
+                        <padding>
+                            <Insets top="12" right="12" bottom="12" left="12"/>
+                        </padding>
+                        <Label text="Agenda de hoje" styleClass="section-title"/>
+                        <Label fx:id="lblNextEvent" text="" wrapText="true" styleClass="next-label"/>
+                        <ListView fx:id="lstAgenda" VBox.vgrow="ALWAYS"/>
+                        <Label text="Duplo clique em um compromisso abre o link da reunião." styleClass="muted" wrapText="true"/>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="status-bar">
+            <padding>
+                <Insets top="6" right="16" bottom="6" left="16"/>
+            </padding>
+            <Label fx:id="lblStatus" styleClass="muted" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Label fx:id="lblUpdated" styleClass="muted"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

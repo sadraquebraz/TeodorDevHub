@@ -1,0 +1,33 @@
+/* Tema Escuro (padrão) do Teodor. Paleta completa: sobrescreve todas as variáveis de theme-base.css. */
+.root {
+    -dh-bg: #0f1115;
+    -dh-surface: #161922;
+    -dh-surface-alt: #181c27;
+    -dh-surface-head: #1c2030;
+    -dh-surface-input: #1f2430;
+    -dh-surface-hover: #232a3a;
+    -dh-border: #242936;
+    -dh-border-input: #2d3443;
+    -dh-text: #e5e7eb;
+    -dh-text-strong: #f8fafc;
+    -dh-text-head: #cbd5e1;
+    -dh-text-muted: #94a3b8;
+    -dh-text-subtle: #64748b;
+    -dh-btn: #1f2937;
+    -dh-btn-hover: #283445;
+    -dh-btn-text: #e5e7eb;
+    -dh-on-accent: #ffffff;
+    -dh-accent: #2563eb;
+    -dh-accent-hover: #1d4ed8;
+    -dh-accent-text: #60a5fa;
+    -dh-selection: #1e3a8a;
+    -dh-focus: #3b82f6;
+    -dh-progress: #22c55e;
+    -dh-ok: #4ade80;
+    -dh-warn: #facc15;
+    -dh-warn-bg: #3a2f0b;
+    -dh-error: #f87171;
+    -dh-info: #60a5fa;
+    -dh-change: #fb923c;
+    -dh-scroll: #334155;
+}

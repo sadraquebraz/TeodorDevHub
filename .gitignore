@@ -1,0 +1,18 @@
+# Build e pacote
+target/
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Logs e arquivos locais
+*.log
+*.corrupt-*
+
+# Segredos (as configurações reais ficam em %USERPROFILE%\.devhub, fora do projeto)
+config.json
+config.json.bak
+credentials.json
+google-tokens/
+.devhub/

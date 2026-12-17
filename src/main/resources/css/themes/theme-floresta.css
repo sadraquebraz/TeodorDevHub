@@ -1,0 +1,33 @@
+/* Tema Floresta do Teodor (verde-escuro). Paleta completa: sobrescreve todas as variáveis de theme-base.css. */
+.root {
+    -dh-bg: #0b1410;
+    -dh-surface: #10201a;
+    -dh-surface-alt: #132820;
+    -dh-surface-head: #163024;
+    -dh-surface-input: #132820;
+    -dh-surface-hover: #1b3b2e;
+    -dh-border: #1d3a2d;
+    -dh-border-input: #2a4f3e;
+    -dh-text: #dcfce7;
+    -dh-text-strong: #f0fdf4;
+    -dh-text-head: #bbf7d0;
+    -dh-text-muted: #86b89a;
+    -dh-text-subtle: #56796a;
+    -dh-btn: #1b3a2d;
+    -dh-btn-hover: #245040;
+    -dh-btn-text: #dcfce7;
+    -dh-on-accent: #ffffff;
+    -dh-accent: #16a34a;
+    -dh-accent-hover: #15803d;
+    -dh-accent-text: #4ade80;
+    -dh-selection: #14532d;
+    -dh-focus: #22c55e;
+    -dh-progress: #a3e635;
+    -dh-ok: #4ade80;
+    -dh-warn: #facc15;
+    -dh-warn-bg: #3a3510;
+    -dh-error: #f87171;
+    -dh-info: #67e8f9;
+    -dh-change: #fb923c;
+    -dh-scroll: #2f5a45;
+}

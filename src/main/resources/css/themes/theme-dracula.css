@@ -1,0 +1,36 @@
+/* Tema Dracula do Teodor, baseado na paleta de darcula/notepad-plus-plus (themes/dracula.ts).
+ * Cores diretas da paleta: 282A36, F8F8F2, 7C8EB2, 6272A4, 353746, 3E404A, 5A5D72, FF79C6, BD93F9,
+ * 8BE9FD, 50FA7B, F1FA8C, FFB86C, FF5555. Tons intermediários derivados dessas cores. */
+.root {
+    -dh-bg: #282a36;
+    -dh-surface: #2f3141;
+    -dh-surface-alt: #2b2d3b;
+    -dh-surface-head: #353746;
+    -dh-surface-input: #2f3141;
+    -dh-surface-hover: #3e404a;
+    -dh-border: #3e404a;
+    -dh-border-input: #5a5d72;
+    -dh-text: #f8f8f2;
+    -dh-text-strong: #ffffff;
+    -dh-text-head: #f8f8f2;
+    -dh-text-muted: #7c8eb2;
+    -dh-text-subtle: #6272a4;
+    -dh-btn: #44475a;
+    -dh-btn-hover: #5a5d72;
+    -dh-btn-text: #f8f8f2;
+    -dh-on-accent: #282a36;
+    -dh-accent: #bd93f9;
+    -dh-accent-hover: #a77be0;
+    -dh-accent-text: #bd93f9;
+    -dh-selection: #5a5d72;
+    -dh-focus: #8be9fd;
+    -dh-progress: #50fa7b;
+    -dh-ok: #50fa7b;
+    -dh-warn: #f1fa8c;
+    -dh-warn-bg: #3d3c22;
+    -dh-error: #ff5555;
+    -dh-info: #8be9fd;
+    -dh-change: #ffb86c;
+    -dh-scroll: #44475a;
+    -dh-logo-plate: #0b0e14;
+}

@@ -1,0 +1,33 @@
+/* Tema Ametista do Teodor (roxo-escuro). Paleta completa: sobrescreve todas as variáveis de theme-base.css. */
+.root {
+    -dh-bg: #100d1a;
+    -dh-surface: #181327;
+    -dh-surface-alt: #1c1730;
+    -dh-surface-head: #211a38;
+    -dh-surface-input: #1c1730;
+    -dh-surface-hover: #2a2146;
+    -dh-border: #2c2450;
+    -dh-border-input: #3c3166;
+    -dh-text: #ede9fe;
+    -dh-text-strong: #faf5ff;
+    -dh-text-head: #ddd6fe;
+    -dh-text-muted: #a5a0c8;
+    -dh-text-subtle: #6e6793;
+    -dh-btn: #2a2150;
+    -dh-btn-hover: #382c66;
+    -dh-btn-text: #ede9fe;
+    -dh-on-accent: #ffffff;
+    -dh-accent: #7c3aed;
+    -dh-accent-hover: #6d28d9;
+    -dh-accent-text: #c4b5fd;
+    -dh-selection: #4c1d95;
+    -dh-focus: #a78bfa;
+    -dh-progress: #e879f9;
+    -dh-ok: #86efac;
+    -dh-warn: #fde68a;
+    -dh-warn-bg: #3a2f14;
+    -dh-error: #fda4af;
+    -dh-info: #c4b5fd;
+    -dh-change: #fdba74;
+    -dh-scroll: #3d3470;
+}

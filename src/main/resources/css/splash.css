@@ -1,0 +1,58 @@
+.splash-root {
+    -fx-background-color: #0b1220;
+}
+
+.splash-footer {
+    -fx-background-color: linear-gradient(to bottom, #0d1424, #0a1120);
+}
+
+.splash-progress > .track {
+    -fx-background-color: rgba(148, 163, 184, 0.18);
+    -fx-background-radius: 6;
+    -fx-border-color: rgba(79, 140, 255, 0.35);
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-pref-height: 14px;
+}
+
+.splash-progress > .bar {
+    -fx-background-color: linear-gradient(to right, #4f8cff, #22d3ee, #a78bfa);
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+}
+
+.splash-step {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.step-state-pending {
+    -fx-text-fill: #475569;
+}
+
+.step-state-loading {
+    -fx-text-fill: #22d3ee;
+}
+
+.step-state-ok {
+    -fx-text-fill: #4ade80;
+}
+
+.step-state-error {
+    -fx-text-fill: #f87171;
+}
+
+.step-state-unconfigured {
+    -fx-text-fill: #94a3b8;
+}
+
+.splash-phase {
+    -fx-font-size: 12px;
+    -fx-text-fill: #94a3b8;
+}
+
+.splash-percent {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #67e8f9;
+}

@@ -1,0 +1,33 @@
+/* Tema Claro do Teodor. Paleta completa: sobrescreve todas as variáveis de theme-base.css. */
+.root {
+    -dh-bg: #f1f5f9;
+    -dh-surface: #ffffff;
+    -dh-surface-alt: #f8fafc;
+    -dh-surface-head: #e2e8f0;
+    -dh-surface-input: #ffffff;
+    -dh-surface-hover: #e2e8f0;
+    -dh-border: #cbd5e1;
+    -dh-border-input: #94a3b8;
+    -dh-text: #0f172a;
+    -dh-text-strong: #020617;
+    -dh-text-head: #334155;
+    -dh-text-muted: #475569;
+    -dh-text-subtle: #64748b;
+    -dh-btn: #e2e8f0;
+    -dh-btn-hover: #cbd5e1;
+    -dh-btn-text: #0f172a;
+    -dh-on-accent: #ffffff;
+    -dh-accent: #2563eb;
+    -dh-accent-hover: #1d4ed8;
+    -dh-accent-text: #1d4ed8;
+    -dh-selection: #bfdbfe;
+    -dh-focus: #3b82f6;
+    -dh-progress: #16a34a;
+    -dh-ok: #15803d;
+    -dh-warn: #b45309;
+    -dh-warn-bg: #fef3c7;
+    -dh-error: #b91c1c;
+    -dh-info: #1d4ed8;
+    -dh-change: #c2410c;
+    -dh-scroll: #94a3b8;
+}

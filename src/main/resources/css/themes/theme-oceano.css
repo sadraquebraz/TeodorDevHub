@@ -1,0 +1,33 @@
+/* Tema Oceano do Teodor (azul-marinho). Paleta completa: sobrescreve todas as variáveis de theme-base.css. */
+.root {
+    -dh-bg: #071426;
+    -dh-surface: #0c1d33;
+    -dh-surface-alt: #0f2340;
+    -dh-surface-head: #122a4a;
+    -dh-surface-input: #0f2340;
+    -dh-surface-hover: #173459;
+    -dh-border: #1c3558;
+    -dh-border-input: #24446e;
+    -dh-text: #dbeafe;
+    -dh-text-strong: #f0f9ff;
+    -dh-text-head: #bae6fd;
+    -dh-text-muted: #7aa7c7;
+    -dh-text-subtle: #4f7396;
+    -dh-btn: #13335a;
+    -dh-btn-hover: #1a4272;
+    -dh-btn-text: #e0f2fe;
+    -dh-on-accent: #ffffff;
+    -dh-accent: #0284c7;
+    -dh-accent-hover: #0369a1;
+    -dh-accent-text: #38bdf8;
+    -dh-selection: #0c4a6e;
+    -dh-focus: #0ea5e9;
+    -dh-progress: #14b8a6;
+    -dh-ok: #34d399;
+    -dh-warn: #fde047;
+    -dh-warn-bg: #3b3512;
+    -dh-error: #fb7185;
+    -dh-info: #38bdf8;
+    -dh-change: #fb923c;
+    -dh-scroll: #1e4976;
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.devhub.ui.SplashController" styleClass="splash-root"
+      prefWidth="960" prefHeight="572">
+    <ImageView fx:id="imgBackground" fitWidth="960" preserveRatio="true"/>
+
+    <VBox spacing="8" styleClass="splash-footer" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets top="8" right="150" bottom="20" left="150"/>
+        </padding>
+        <ProgressBar fx:id="progress" styleClass="splash-progress" maxWidth="Infinity" progress="0.0"/>
+        <HBox alignment="CENTER" spacing="22">
+            <Label fx:id="lblJira" styleClass="splash-step" text="Jira"/>
+            <Label fx:id="lblGit" styleClass="splash-step" text="Pull requests"/>
+            <Label fx:id="lblBuild" styleClass="splash-step" text="Builds"/>
+            <Label fx:id="lblAgenda" styleClass="splash-step" text="Agenda"/>
+        </HBox>
+        <BorderPane>
+            <left>
+                <Label fx:id="lblPhase" styleClass="splash-phase" text="Inicializando módulos..."/>
+            </left>
+            <right>
+                <Label fx:id="lblPercent" styleClass="splash-percent" text="0%"/>
+            </right>
+        </BorderPane>
+    </VBox>
+</VBox>

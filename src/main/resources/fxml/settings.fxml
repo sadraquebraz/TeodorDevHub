@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.devhub.ui.SettingsController" fitToWidth="true" styleClass="settings-scroll">
+    <content>
+        <VBox spacing="18" styleClass="settings-body">
+            <padding>
+                <Insets top="20" right="24" bottom="20" left="24"/>
+            </padding>
+
+            <Label text="Configurações" styleClass="app-title"/>
+
+            <!-- Jira -->
+            <VBox spacing="10" styleClass="card">
+                <Label text="Jira Cloud" styleClass="section-title"/>
+                <GridPane hgap="12" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="150"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Domínio" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtJiraDomain" promptText="minhaempresa.atlassian.net" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="E-mail" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtJiraEmail" promptText="voce@empresa.com" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="API token" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <PasswordField fx:id="pwJiraToken" promptText="Token da Atlassian" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+                <Button text="Testar conexão Jira" onAction="#onTestJira" styleClass="btn-secondary"/>
+            </VBox>
+
+            <!-- Rotina -->
+            <VBox spacing="10" styleClass="card">
+                <Label text="Rotina" styleClass="section-title"/>
+                <GridPane hgap="12" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="150"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Meta diária (horas)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtGoal" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Atualizar a cada (min)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPolling" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+
+            <!-- Git -->
+            <VBox spacing="10" styleClass="card">
+                <Label text="Aparência" styleClass="section-title"/>
+                <GridPane hgap="12" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="150"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Tema de cores" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbTheme" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Cor-semente" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ColorPicker fx:id="pickSeed" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Modo" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <CheckBox fx:id="chkDark" text="Escuro" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+                <Label text="Os temas predefinidos trocam o esquema inteiro. O personalizado gera claro e escuro a partir da cor-semente, com contraste calculado pelo Material 3. A prévia aparece na hora; vale após clicar em Salvar." styleClass="muted" wrapText="true"/>
+            </VBox>
+
+            <VBox spacing="10" styleClass="card">
+                <Label text="Pull requests" styleClass="section-title"/>
+                <GridPane hgap="12" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="150"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Provedor" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbProvider" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                </GridPane>
+                <Label text="Bitbucket: informe só o workspace (ion-sistemas) para trazer seus PRs de todos os repositórios dele. Use workspace/repo para um repositório específico. Os campos de credencial Bitbucket estão na seção abaixo." styleClass="muted" wrapText="true"/>
+                <GridPane hgap="12" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="150"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Usuário (login)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtGitUser" promptText="seu-login" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Personal Access Token" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <PasswordField fx:id="pwGitToken" promptText="ghp_... (escopo repo: leitura)" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Repositórios" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtGitRepos" promptText="GitHub: org/app1, org/app2 | Bitbucket: ion-sistemas (todos) ou ion-sistemas/repo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+                <CheckBox fx:id="chkReviewer" text="Também listar PRs em que sou revisor (revisão solicitada)"/>
+                <Label text="Bitbucket Cloud" styleClass="section-title"/>
+                <GridPane hgap="12" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="150"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="E-mail Atlassian" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtBitbucketEmail" promptText="voce@ionsistemas.com.br" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="API token" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <PasswordField fx:id="pwBitbucketToken" promptText="Token com escopos de leitura de PR, repositório e usuário" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+                <Button text="Testar conexão de PRs (provedor escolhido)" onAction="#onTestGit" styleClass="btn-secondary"/>
+            </VBox>
+
+            <!-- Build -->
+            <VBox spacing="10" styleClass="card">
+                <Label text="Servidor de build" styleClass="section-title"/>
+                <GridPane hgap="12" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="150"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Provedor" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbBuildProvider" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="URL do servidor" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtBuildUrl" promptText="GitHub: https://api.github.com | TeamCity: https://build.ion.dev.br" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Token" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <PasswordField fx:id="pwBuildToken" promptText="GitHub: PAT com Actions/Releases | TeamCity: access token" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Projetos" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextArea fx:id="txtBuildProjects" prefRowCount="4"
+                              promptText="GitHub: Nome;owner/repo;ci.yml&#10;TeamCity: Nome;buildTypeId;publicacaoBuildTypeId (opcional)"
+                              GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                </GridPane>
+                <HBox spacing="10">
+                    <Button text="Testar conexão de build" onAction="#onTestBuild" styleClass="btn-secondary"/>
+                    <Button text="Importar todas do TeamCity" onAction="#onImportBuilds" styleClass="btn-secondary"/>
+                </HBox>
+            </VBox>
+
+            <!-- Google -->
+            <VBox spacing="10" styleClass="card">
+                <Label text="Google Calendar" styleClass="section-title"/>
+                <GridPane hgap="12" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="150"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="credentials.json" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtCredentials" promptText="Vazio = ~/.devhub/credentials.json" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                </GridPane>
+                <Label fx:id="lblGoogleStatus" styleClass="muted" wrapText="true"/>
+                <Button fx:id="btnAuthGoogle" text="Autenticar Google" onAction="#onAuthGoogle" styleClass="btn-secondary"/>
+            </VBox>
+
+            <Label fx:id="lblTest" wrapText="true" styleClass="muted"/>
+
+            <HBox alignment="CENTER_RIGHT" spacing="10">
+                <Button text="Cancelar" onAction="#onCancel" styleClass="btn-secondary"/>
+                <Button text="Salvar" onAction="#onSave" styleClass="btn-primary"/>
+            </HBox>
+        </VBox>
+    </content>
+</ScrollPane>

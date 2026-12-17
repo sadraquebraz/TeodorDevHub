@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teodor · Manual do usuário</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --surface: #ffffff; --text: #1f2933; --muted: #52606d;
+    --accent: #2563eb; --accent-soft: #e6eefc; --border: #d9e2ec;
+    --code-bg: #f0f4f8; --ok: #15803d; --warn: #b45309; --danger: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 15px; line-height: 1.6;
+  }
+  .layout { display: grid; grid-template-columns: 270px 1fr; min-height: 100vh; }
+  nav.toc {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    background: #0f1115; color: #cbd5e1; padding: 28px 22px;
+  }
+  nav.toc .brand { font-size: 20px; font-weight: 700; color: #f8fafc; margin-bottom: 2px; }
+  nav.toc .sub { font-size: 12px; color: #94a3b8; margin-bottom: 24px; }
+  nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: sec; }
+  nav.toc li { margin: 2px 0; }
+  nav.toc a { color: #cbd5e1; text-decoration: none; display: block; padding: 6px 10px; border-radius: 6px; font-size: 14px; }
+  nav.toc a:hover { background: #1c2030; color: #ffffff; }
+  main { padding: 40px 56px 80px; max-width: 980px; }
+  header.cover {
+    background: linear-gradient(135deg, #0f1115 0%, #1e3a8a 100%); color: #f8fafc;
+    border-radius: 14px; padding: 36px 40px; margin-bottom: 36px;
+  }
+  header.cover h1 { margin: 0 0 6px; font-size: 34px; letter-spacing: .5px; }
+  header.cover .tagline { font-size: 17px; color: #cbd5e1; margin: 0 0 22px; }
+  header.cover table { border-collapse: collapse; font-size: 14px; color: #e2e8f0; }
+  header.cover td { padding: 3px 18px 3px 0; vertical-align: top; }
+  header.cover td:first-child { color: #93c5fd; white-space: nowrap; }
+  section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px 32px; margin-bottom: 26px; }
+  section h2 { margin: 0 0 14px; font-size: 22px; color: #102a43; border-bottom: 2px solid var(--accent-soft); padding-bottom: 8px; }
+  section h3 { margin: 26px 0 8px; font-size: 17px; color: #243b53; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 14px 22px; padding: 0; }
+  li { margin: 4px 0; }
+  code { background: var(--code-bg); padding: 1px 6px; border-radius: 5px; font-family: Consolas, "Courier New", monospace; font-size: 13.5px; }
+  pre { background: #102a43; color: #e6edf5; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+  pre code { background: none; padding: 0; color: inherit; }
+  table.grid { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 14px; }
+  table.grid th, table.grid td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.grid th { background: #f0f4f8; color: #243b53; }
+  .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 8px; margin: 14px 0; }
+  .callout.warn { border-color: var(--warn); background: #fdf3e2; }
+  .callout.danger { border-color: var(--danger); background: #fbeaea; }
+  .callout strong { display: block; margin-bottom: 2px; }
+  .steps { counter-reset: step; list-style: none; margin-left: 0; }
+  .steps li { counter-increment: step; position: relative; padding: 6px 0 6px 42px; }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 6px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 700; text-align: center; line-height: 28px; font-size: 14px;
+  }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; border: 1px solid; }
+  .b-ok { color: var(--ok); border-color: var(--ok); }
+  .b-warn { color: var(--warn); border-color: var(--warn); }
+  .b-danger { color: var(--danger); border-color: var(--danger); }
+  .b-info { color: var(--accent); border-color: var(--accent); }
+  .credits { font-size: 14px; color: var(--muted); }
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 36px; }
+  @media print {
+    nav.toc { display: none; }
+    .layout { display: block; }
+    main { padding: 0; max-width: none; }
+    section { break-inside: avoid; border: none; }
+    body { background: #fff; }
+  }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.toc { position: static; height: auto; }
+    main { padding: 24px 18px 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc" aria-label="Sumário">
+  <div class="brand">Teodor</div>
+  <div class="sub">Manual do usuário · v1.0.0</div>
+  <ol>
+    <li><a href="#visao">1. Visão geral</a></li>
+    <li><a href="#inicio">2. Primeiros passos</a></li>
+    <li><a href="#abertura">3. Tela de abertura</a></li>
+    <li><a href="#painel">4. Painel principal</a></li>
+    <li><a href="#tarefas">5. Tarefas e horas (Jira)</a></li>
+    <li><a href="#prs">6. Pull requests</a></li>
+    <li><a href="#builds">7. Builds</a></li>
+    <li><a href="#agenda">8. Agenda (Google)</a></li>
+    <li><a href="#config">9. Configurações</a></li>
+    <li><a href="#aparencia">10. Aparência e temas</a></li>
+    <li><a href="#bandeja">11. Bandeja e notificações</a></li>
+    <li><a href="#dados">12. Arquivos e dados</a></li>
+    <li><a href="#problemas">13. Solução de problemas</a></li>
+    <li><a href="#seguranca">14. Segurança e privacidade</a></li>
+    <li><a href="#ideias">15. Ideias e próximos passos</a></li>
+    <li><a href="#creditos">16. Créditos</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<header class="cover">
+  <h1>Teodor</h1>
+  <p class="tagline">Sua rotina de desenvolvimento em uma única tela: tarefas, horas, pull requests, builds e agenda.</p>
+  <table>
+    <tr><td>Versão</td><td>1.0.0</td></tr>
+    <tr><td>Criador</td><td>Sadraque Braz Caetano Silva</td></tr>
+    <tr><td>Desenvolvimento</td><td>Com auxílio de IA: Claude (Anthropic)</td></tr>
+    <tr><td>Plataforma</td><td>Windows, Java 21 e JavaFX 21</td></tr>
+    <tr><td>Documento</td><td>Manual do usuário e guia de funcionamento</td></tr>
+  </table>
+</header>
+
+<section id="visao">
+  <h2>1. Visão geral</h2>
+  <p>O <strong>Teodor</strong> é um aplicativo de desktop que reúne, em uma única janela, as informações que um desenvolvedor consulta várias vezes por dia: as tarefas abertas no Jira, as horas lançadas contra a meta diária, o estado dos pull requests, os builds dos projetos e os compromissos da agenda.</p>
+  <p>Ele roda na sua máquina, conversa diretamente com os serviços que você configurar e fica monitorando em segundo plano. Quando algo muda (um PR é aprovado, um build quebra, um revisor pede alterações), o Teodor avisa por notificação do Windows e mantém um ícone na bandeja do sistema.</p>
+  <h3>O que ele faz</h3>
+  <table class="grid">
+    <tr><th>Área</th><th>Função</th></tr>
+    <tr><td>Jira</td><td>Lista suas tarefas abertas, mostra as horas lançadas hoje e permite lançar horas, lançar horas em tarefas de outra pessoa, adicionar tarefas e assumir tarefas.</td></tr>
+    <tr><td>Pull requests</td><td>Acompanha seus PRs e os PRs em que você é revisor (GitHub ou Bitbucket), com status de revisão, CI e último commit. Notifica mudanças de estado.</td></tr>
+    <tr><td>Builds</td><td>Mostra o resultado do último build de cada projeto configurado (GitHub Actions ou TeamCity).</td></tr>
+    <tr><td>Agenda</td><td>Lista os compromissos do dia no Google Calendar e destaca o próximo evento.</td></tr>
+    <tr><td>Bandeja</td><td>Ícone na área de notificação com menu de ações rápidas. Fechar a janela não encerra o monitoramento.</td></tr>
+  </table>
+</section>
+
+<section id="inicio">
+  <h2>2. Primeiros passos</h2>
+  <h3>Requisitos</h3>
+  <ul>
+    <li>Windows 10 ou 11.</li>
+    <li>JDK 21 instalado (o projeto usa Maven e JavaFX 21).</li>
+    <li>Acesso à internet e as credenciais dos serviços que você quer acompanhar (veja a seção 9).</li>
+  </ul>
+  <h3>Executar a partir do código</h3>
+<pre><code>cd caminho\para\devhub
+mvn javafx:run</code></pre>
+  <div class="callout warn">
+    <strong>Atenção: JDK no Windows</strong>
+    Em algumas máquinas o JDK 21 falha ao abrir conexões locais (erro “Unable to establish loopback connection”). Nesse caso, defina a variável de ambiente antes de executar: <code>JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=C:/dhtmp</code> (crie a pasta <code>C:\dhtmp</code>).
+  </div>
+  <h3>Primeira execução</h3>
+  <ol class="steps">
+    <li>O Teodor abre a tela de abertura e lê as configurações salvas em <code>%USERPROFILE%\.devhub\config.json</code>.</li>
+    <li>Se ainda não houver configurações, abra <strong>Configurações</strong> no cabeçalho, preencha os serviços que quiser usar e clique em <strong>Salvar</strong>.</li>
+    <li>Use o botão <strong>Testar conexão</strong> das seções Jira, Pull requests e Builds para confirmar as credenciais antes de salvar.</li>
+    <li>Feche a janela quando quiser: com a bandeja disponível, o Teodor continua rodando em segundo plano.</li>
+  </ol>
+</section>
+
+<section id="abertura">
+  <h2>3. Tela de abertura</h2>
+  <p>Ao iniciar, a tela de abertura mostra a arte do Teodor e uma barra de progresso. A abertura dura <strong>12 segundos</strong>, com a arte aparecendo gradualmente, e a barra mostra a etapa atual:</p>
+  <table class="grid">
+    <tr><th>Passo</th><th>O que acontece</th></tr>
+    <tr><td>1 de 8</td><td>Leitura das configurações</td></tr>
+    <tr><td>2 de 8</td><td>Preparação dos serviços de Jira, Git, build e agenda</td></tr>
+    <tr><td>3 de 8</td><td>Montagem da tela principal</td></tr>
+    <tr><td>4 a 7 de 8</td><td>Carga de Jira, pull requests, builds e agenda, com o resultado de cada fonte (✔ ok, ✖ erro, – não configurado)</td></tr>
+    <tr><td>8 de 8</td><td>Carga concluída e abertura da janela principal</td></tr>
+  </table>
+  <p>A barra nunca ultrapassa o que já foi carregado de verdade: se uma fonte demorar, a barra espera por ela. Se alguma demorar mais de um minuto, a janela principal abre mesmo assim.</p>
+</section>
+
+<section id="painel">
+  <h2>4. Painel principal</h2>
+  <p>A janela principal tem um cabeçalho com a marca, os botões de ação, o total de horas do dia e uma barra de progresso até a meta diária. Abaixo, as abas:</p>
+  <table class="grid">
+    <tr><th>Aba</th><th>Conteúdo</th></tr>
+    <tr><td>Minhas tarefas</td><td>Tarefas abertas atribuídas a você no Jira. Duplo clique abre a tarefa no navegador.</td></tr>
+    <tr><td>Pull requests</td><td>PRs abertos (seus e os em que você é revisor), com status, CI e último commit.</td></tr>
+    <tr><td>Builds</td><td>Último resultado de cada projeto de build configurado.</td></tr>
+    <tr><td>Agenda</td><td>Compromissos do dia e destaque do próximo evento.</td></tr>
+  </table>
+  <h3>Botões do cabeçalho</h3>
+  <table class="grid">
+    <tr><th>Botão</th><th>Para que serve</th></tr>
+    <tr><td>Atualizar</td><td>Recarrega todas as fontes agora, sem esperar o intervalo automático.</td></tr>
+    <tr><td>Lançar horas</td><td>Registra horas em uma tarefa sua (seção 5).</td></tr>
+    <tr><td>Horas em tarefa de outra pessoa</td><td>Registra horas em uma tarefa atribuída a outra pessoa, buscando a tarefa pelo código ou pelo texto.</td></tr>
+    <tr><td>Adicionar / assumir tarefa</td><td>Cria uma tarefa nova ou assume para você uma tarefa existente.</td></tr>
+    <tr><td>Ajuda</td><td>Abre este manual no navegador.</td></tr>
+    <tr><td>Configurações</td><td>Abre a tela de configurações (seção 9).</td></tr>
+  </table>
+</section>
+
+<section id="tarefas">
+  <h2>5. Tarefas e horas (Jira)</h2>
+  <h3>Lançar horas</h3>
+  <ol class="steps">
+    <li>Selecione a tarefa na lista <em>Minhas tarefas</em> e clique em <strong>Lançar horas</strong>. Duplo clique na tarefa abre o Jira no navegador.</li>
+    <li>Escolha a tarefa e informe o tempo no formato <code>1h 30m</code>, <code>45m</code> ou <code>2h</code>.</li>
+    <li>Informe um comentário opcional. Ele é enviado ao Jira no formato ADF (texto rico).</li>
+    <li>Confirme. O total do dia e a barra de meta são atualizados.</li>
+  </ol>
+  <h3>Meta diária</h3>
+  <p>A meta é definida em <em>Configurações › Rotina</em> (padrão: 8 horas). A barra mostra o quanto do dia já foi lançado. O total considera apenas os worklogs do seu usuário criados hoje.</p>
+  <h3>Adicionar ou assumir tarefa</h3>
+  <p>Para criar, informe o projeto e o título e clique em <strong>Criar e atribuir a mim</strong>. Para assumir uma tarefa existente, selecione-a e clique em <strong>Assumir selecionada</strong>. Nos dois casos a tarefa passa a ser atribuída a você.</p>
+  <div class="callout">
+    <strong>Dica</strong>
+    Use <code>1h 30m</code>, <code>45m</code> ou <code>2h</code>. Horas decimais também funcionam: <code>1.5h</code> ou <code>1,5h</code>.
+  </div>
+</section>
+
+<section id="prs">
+  <h2>6. Pull requests</h2>
+  <p>O Teodor acompanha PRs de dois provedores, escolhidos em <em>Configurações › Pull requests</em>:</p>
+  <ul>
+    <li><strong>GitHub:</strong> informe os repositórios no formato <code>org/repo</code>, separados por vírgula.</li>
+    <li><strong>Bitbucket:</strong> informe o workspace (por exemplo, <code>ion-sistemas</code>) para trazer os PRs de todos os repositórios dele, ou <code>workspace/repo</code> para um repositório específico.</li>
+  </ul>
+  <h3>Estados de revisão</h3>
+  <table class="grid">
+    <tr><th>Estado</th><th>Significado</th></tr>
+    <tr><td><span class="badge b-info">Aberto</span></td><td>PR aberto, sem revisão registrada.</td></tr>
+    <tr><td><span class="badge b-ok">Aprovado</span></td><td>Pelo menos um revisor aprovou.</td></tr>
+    <tr><td><span class="badge b-warn">Alterações solicitadas</span></td><td>Um revisor pediu alterações. A coluna <em>Pediu alterações</em> mostra quem pediu.</td></tr>
+    <tr><td><span class="badge b-info">Atualizado, aguardando revisão</span></td><td>Houve commits depois do pedido de alterações. O PR volta para a fila do revisor.</td></tr>
+    <tr><td><span class="badge b-danger">Conflito</span></td><td>O PR tem conflitos com a branch de destino.</td></tr>
+    <tr><td><span class="badge b-ok">Mergeado</span> / <span class="badge b-danger">Fechado</span></td><td>PR concluído ou descartado.</td></tr>
+  </table>
+  <h3>Coluna CI</h3>
+  <p>Mostra o resultado das verificações do último commit: <span class="badge b-ok">sucesso</span>, <span class="badge b-danger">falha</span>, <span class="badge b-warn">em andamento</span> ou cinza para desconhecido.</p>
+  <h3>Último commit</h3>
+  <p>Data, hora e autor do último commit do PR. Permite ver rapidamente se houve atualização depois de uma revisão.</p>
+  <div class="callout">
+    <strong>Notificações</strong>
+    Mudanças de estado dos PRs podem gerar notificações do Windows, exibidas pelo ícone da bandeja.
+  </div>
+</section>
+
+<section id="builds">
+  <h2>7. Builds</h2>
+  <p>Cada linha da lista de projetos vira uma consulta ao servidor de build. Há dois provedores:</p>
+  <ul>
+    <li><strong>GitHub Actions:</strong> linha no formato <code>Nome;owner/repo;arquivo.yml</code>.</li>
+    <li><strong>TeamCity:</strong> linha no formato <code>Nome;buildTypeId</code> ou <code>Nome;buildTypeId;publicacaoBuildTypeId</code>. O botão <strong>Importar todas do TeamCity</strong> preenche a lista com todas as configurações do servidor, sem apagar o que já existe.</li>
+  </ul>
+  <p>Estados possíveis: <span class="badge b-ok">sucesso</span>, <span class="badge b-danger">falha</span>, <span class="badge b-warn">em execução ou na fila</span> e cinza para desconhecido.</p>
+</section>
+
+<section id="agenda">
+  <h2>8. Agenda (Google)</h2>
+  <ol class="steps">
+    <li>Crie um projeto no Google Cloud Console, ative a API do Google Calendar e crie um cliente OAuth do tipo “Aplicativo para computador”.</li>
+    <li>Baixe o arquivo JSON do cliente e salve como <code>%USERPROFILE%\.devhub\credentials.json</code>, ou informe outro caminho em <em>Configurações › Google Calendar</em>.</li>
+    <li>Clique em <strong>Autenticar Google</strong>. O navegador abre para você autorizar o acesso de leitura à agenda.</li>
+  </ol>
+  <p>A autorização fica salva em <code>%USERPROFILE%\.devhub\</code>. O próximo evento do dia aparece destacado na lista.</p>
+</section>
+
+<section id="config">
+  <h2>9. Configurações</h2>
+  <p>A tela de configurações é dividida em seções. As seções Jira, Pull requests e Builds têm botão de teste, que confirma a conexão antes de salvar. As alterações só valem depois de clicar em <strong>Salvar</strong>; <strong>Cancelar</strong> descarta tudo, inclusive a prévia de tema.</p>
+  <table class="grid">
+    <tr><th>Seção</th><th>Campos principais</th><th>Como obter</th></tr>
+    <tr><td>Jira Cloud</td><td>Domínio (ex.: <code>empresa.atlassian.net</code>), e-mail, API token</td><td>Crie um token em <code>id.atlassian.com › Segurança › Tokens de API</code>. Escopos: <code>read:jira-work</code>, <code>write:jira-work</code> e <code>read:jira-user</code>.</td></tr>
+    <tr><td>Rotina</td><td>Meta diária (horas), intervalo de atualização (minutos)</td><td>Valores livres. O padrão é 8 horas e 5 minutos.</td></tr>
+    <tr><td>Aparência</td><td>Tema de cores, cor-semente e modo (escuro ou claro)</td><td>Escolha na lista. A troca aparece na hora. Cor-semente e modo valem para o tema Personalizado.</td></tr>
+    <tr><td>Pull requests</td><td>Provedor, usuário, token, repositórios, incluir PRs de revisor</td><td>GitHub: token de acesso pessoal com leitura de repositórios. Bitbucket: use um API token com permissão de leitura de pull requests, repositórios e usuário.</td></tr>
+    <tr><td>Bitbucket Cloud</td><td>E-mail Atlassian e API token</td><td>O mesmo token de API usado no Jira, desde que tenha os escopos acima.</td></tr>
+    <tr><td>Builds e versões</td><td>Provedor, URL, token, lista de projetos</td><td>GitHub Actions: token pessoal. TeamCity: access token do servidor (ex.: <code>https://build.ion.dev.br</code>).</td></tr>
+    <tr><td>Google Calendar</td><td>Caminho do credentials.json, autenticação</td><td>Veja a seção 8.</td></tr>
+  </table>
+  <div class="callout warn">
+    <strong>Escopos do Jira</strong>
+    Um token com escopos limitados pode receber erro 401 ao consultar o usuário atual. Nesse caso, confira se <code>read:jira-work</code>, <code>write:jira-work</code> e <code>read:jira-user</code> estão marcados. Com token de escopos, o Teodor consulta o gateway <code>api.atlassian.com</code> automaticamente.
+  </div>
+</section>
+
+<section id="aparencia">
+  <h2>10. Aparência e temas</h2>
+  <p>O Teodor traz seis temas predefinidos completos (fundo, superfícies, bordas, textos, botões e cores de destaque), no estilo dos temas do Bootstrap, e um tema <strong>Personalizado</strong>.</p>
+  <h3>Tema personalizado (Material 3)</h3>
+  <p>Escolha <em>Personalizado (a partir de uma cor)</em> em <em>Configurações › Aparência</em>, selecione a <strong>cor-semente</strong> e o modo (<em>Escuro</em> ou claro). O Teodor gera o esquema inteiro a partir dessa cor, seguindo o sistema de cores do Material 3: fundo, superfícies, bordas, textos, botões e destaques. A cor escolhida vira a base do destaque, e os contrastes entre texto e fundo são calculados, não ajustados à mão.</p>
+  <p>O tema gerado fica salvo em <code>%USERPROFILE%\.devhub\themes\</code>. Sucesso, aviso, informação e mudança de estado não fazem parte do Material 3, então usam matizes fixos com o mesmo cálculo de tons.</p>
+  <table class="grid">
+    <tr><th>Tema</th><th>Característica</th></tr>
+    <tr><td>Escuro (padrão)</td><td>Fundo grafite, destaque azul.</td></tr>
+    <tr><td>Claro</td><td>Fundo claro, textos escuros, destaque azul.</td></tr>
+    <tr><td>Oceano</td><td>Azul-marinho, destaque ciano.</td></tr>
+    <tr><td>Floresta</td><td>Verde-escuro, destaque verde.</td></tr>
+    <tr><td>Ametista</td><td>Roxo-escuro, destaque violeta.</td></tr>
+    <tr><td>Âmbar</td><td>Tons quentes escuros, destaque âmbar.</td></tr>
+    <tr><td>Dracula</td><td>Paleta Dracula (a mesma do tema para Notepad++), com destaque roxo.</td></tr>
+  </table>
+  <p>O tema é aplicado a todas as janelas abertas. A marca do cabeçalho fica sobre uma placa escura fixa, para continuar legível em qualquer tema.</p>
+</section>
+
+<section id="bandeja">
+  <h2>11. Bandeja e notificações</h2>
+  <p>O ícone do Teodor fica na área de notificação do Windows (ao lado do relógio). Se ele não aparecer, verifique a seta “^” da barra de tarefas e arraste-o para fora.</p>
+  <table class="grid">
+    <tr><th>Ação</th><th>Resultado</th></tr>
+    <tr><td>Clique com o botão esquerdo</td><td>Abre a janela principal.</td></tr>
+    <tr><td>Clique com o botão direito</td><td>Abre o menu: Abrir Teodor [DevHub], Atualizar agora, Configurações, Tema de cores e Sair.</td></tr>
+    <tr><td>Fechar a janela</td><td>Com a bandeja disponível, esconde a janela e mantém o monitoramento. Use <em>Sair</em> no menu para encerrar.</td></tr>
+  </table>
+  <p>As notificações são do Windows e aparecem pelo ícone da bandeja.</p>
+</section>
+
+<section id="dados">
+  <h2>12. Arquivos e dados</h2>
+  <p>Todos os dados ficam na pasta <code>%USERPROFILE%\.devhub\</code>:</p>
+  <table class="grid">
+    <tr><th>Arquivo</th><th>Conteúdo</th></tr>
+    <tr><td><code>config.json</code></td><td>Configurações, incluindo tokens e o último estado conhecido de cada PR e build.</td></tr>
+    <tr><td><code>config.json.bak</code></td><td>Cópia da versão anterior do arquivo, feita antes de cada salvamento pelo botão Salvar.</td></tr>
+    <tr><td><code>config.json.corrupt-…</code></td><td>Cópia preservada quando o arquivo de configurações não pode ser lido. Nada é apagado em silêncio.</td></tr>
+    <tr><td><code>credentials.json</code></td><td>Cliente OAuth do Google (fornecido por você).</td></tr>
+    <tr><td><code>google-tokens\</code></td><td>Autorização da agenda, criada ao clicar em Autenticar Google.</td></tr>
+    <tr><td><code>themes\</code></td><td>CSS do tema Personalizado, gerado a partir da cor-semente.</td></tr>
+    <tr><td><code>ajuda\ajuda.html</code></td><td>Cópia deste manual, regravada ao abrir a ajuda.</td></tr>
+  </table>
+  <div class="callout danger">
+    <strong>Não apague o config.json</strong>
+    É nele que ficam todas as suas configurações e tokens. Para trocar de máquina, copie a pasta <code>.devhub</code> inteira, com cuidado para não expor os tokens.
+  </div>
+</section>
+
+<section id="problemas">
+  <h2>13. Solução de problemas</h2>
+  <table class="grid">
+    <tr><th>Sintoma</th><th>Causa provável</th><th>O que fazer</th></tr>
+    <tr><td>Erro 401 no Jira</td><td>Token inválido, expirado ou sem escopos.</td><td>Gere um novo token com os escopos da seção 9 e teste a conexão.</td></tr>
+    <tr><td>“Unable to establish loopback connection”</td><td>JDK no Windows sem o diretório temporário de sockets.</td><td>Defina <code>JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=C:/dhtmp</code>.</td></tr>
+    <tr><td>Uma fonte fica como “–” na abertura</td><td>Não configurada.</td><td>Preencha a seção correspondente em Configurações.</td></tr>
+    <tr><td>Uma fonte fica como “✖”</td><td>Erro de conexão ou credencial.</td><td>Use o botão de teste da seção. A mensagem indica a causa.</td></tr>
+    <tr><td>Configurações “sumiram”</td><td>Arquivo sobrescrito por uma instância antiga do app.</td><td>Feche todas as instâncias do Teodor e confira o <code>config.json.bak</code>.</td></tr>
+    <tr><td>Ícone não aparece na bandeja</td><td>Oculto pelo Windows.</td><td>Abra a seta “^” da barra de tarefas e arraste o ícone para fora.</td></tr>
+  </table>
+</section>
+
+<section id="seguranca">
+  <h2>14. Segurança e privacidade</h2>
+  <ul>
+    <li>O Teodor não envia seus dados para nenhum servidor próprio. Todas as chamadas vão diretamente aos serviços que você configurou.</li>
+    <li>Os tokens são guardados em texto simples no <code>config.json</code>, dentro da sua conta do Windows. Proteja o acesso a essa pasta.</li>
+    <li>Use tokens com o menor escopo necessário e revogue-os quando não forem mais usados.</li>
+    <li>Não publique o <code>config.json</code> nem o <code>credentials.json</code> em repositórios.</li>
+  </ul>
+</section>
+
+<section id="ideias">
+  <h2>15. Ideias e próximos passos</h2>
+  <p>Estas são as direções que o projeto segue ou pode seguir. Nenhuma delas está prometida como entregue.</p>
+  <table class="grid">
+    <tr><th>Ideia</th><th>Motivação</th><th>Situação</th></tr>
+    <tr><td>Gerador de temas a partir de uma cor-semente</td><td>Criar claro e escuro, com contraste calculado, sem montar cada paleta à mão. Baseado no sistema de cores Material 3.</td><td><span class="badge b-ok">Disponível (tema Personalizado)</span></td></tr>
+    <tr><td>Mais provedores de build e PR</td><td>Atender outras equipes e ferramentas.</td><td><span class="badge b-info">Ideia</span></td></tr>
+    <tr><td>Histórico de horas por semana</td><td>Ver tendências e fechar o timesheet com mais facilidade.</td><td><span class="badge b-info">Ideia</span></td></tr>
+    <tr><td>Tokens em armazenamento seguro do Windows</td><td>Remover os tokens em texto simples do arquivo de configurações.</td><td><span class="badge b-info">Ideia</span></td></tr>
+    <tr><td>Tela de abertura configurável</td><td>Escolher a duração e a arte da abertura.</td><td><span class="badge b-info">Ideia</span></td></tr>
+  </table>
+  <div class="callout">
+    <strong>Sugestões</strong>
+    Quer propor algo novo? Anote o caso de uso (o que você faria no dia a dia e o que o Teodor deveria mostrar) e leve ao criador do projeto.
+  </div>
+</section>
+
+<section id="creditos">
+  <h2>16. Créditos</h2>
+  <p><strong>Criador:</strong> Sadraque Braz Caetano Silva.</p>
+  <p><strong>Desenvolvimento com auxílio de IA:</strong> o código, a documentação e os testes foram escritos com apoio do Claude, um assistente de IA desenvolvido pela Anthropic, sob a direção e a revisão do criador.</p>
+  <p class="credits">Bibliotecas: JavaFX (OpenJFX), Jackson, Google API Client for Java. O cálculo de cores é o da Material Color Utilities (Google, Apache License 2.0), copiado para o pacote <code>com.devhub.color</code>, com a licença incluída na mesma pasta (<code>LICENSE-material-color-utilities.txt</code>).</p>
+</section>
+
+<footer>
+  Teodor 1.0.0 · Criado por Sadraque Braz Caetano Silva · Desenvolvimento com auxílio de IA (Claude, Anthropic)
+</footer>
+
+</main>
+</div>
+</body>
+</html>

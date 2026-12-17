@@ -1,0 +1,328 @@
+/*
+ * Base visual do Teodor. Nenhuma cor fixa aqui: todas vêm das variáveis -dh-* abaixo,
+ * que cada arquivo css/themes/theme-*.css redefine por completo (fundo, superfícies, bordas,
+ * textos, botões e destaques). Os valores padrão abaixo são o tema Escuro.
+ */
+
+.root {
+    /* Fundos e superfícies */
+    -dh-bg: #0f1115;               /* fundo da janela e das abas */
+    -dh-surface: #161922;          /* cabeçalho, cartões, tabelas, barra de status, diálogos */
+    -dh-surface-alt: #181c27;      /* linhas alternadas das tabelas */
+    -dh-surface-head: #1c2030;     /* cabeçalho das colunas e dos diálogos */
+    -dh-surface-input: #1f2430;    /* campos de texto, trilho da barra de progresso */
+    -dh-surface-hover: #232a3a;    /* item de lista sob o mouse */
+    /* Bordas */
+    -dh-border: #242936;
+    -dh-border-input: #2d3443;
+    /* Textos */
+    -dh-text: #e5e7eb;             /* texto corrente */
+    -dh-text-strong: #f8fafc;      /* títulos de seção e números de destaque */
+    -dh-text-head: #cbd5e1;        /* cabeçalhos de coluna */
+    -dh-text-muted: #94a3b8;       /* rótulos secundários e abas inativas */
+    -dh-text-subtle: #64748b;      /* placeholders e "sem conteúdo" */
+    /* Botões */
+    -dh-btn: #1f2937;              /* botão secundário */
+    -dh-btn-hover: #283445;
+    -dh-btn-text: #e5e7eb;
+    -dh-on-accent: #ffffff;        /* texto sobre o botão principal */
+    /* Destaques */
+    -dh-accent: #2563eb;           /* botão principal */
+    -dh-accent-hover: #1d4ed8;
+    -dh-accent-text: #60a5fa;      /* aba selecionada e títulos de destaque */
+    -dh-selection: #1e3a8a;        /* linha selecionada */
+    -dh-focus: #3b82f6;            /* borda do campo com foco */
+    -dh-progress: #22c55e;         /* barra de progresso */
+    /* Status */
+    -dh-ok: #4ade80;
+    -dh-warn: #facc15;
+    -dh-warn-bg: #3a2f0b;          /* destaque do próximo evento da agenda */
+    -dh-error: #f87171;
+    -dh-info: #60a5fa;
+    -dh-change: #fb923c;           /* pedido de alteração em PR */
+    -dh-scroll: #334155;
+    -dh-logo-plate: #0b0e14;       /* placa fixa atrás da marca: a arte é escura, em qualquer tema */
+
+    -fx-background-color: -dh-bg;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: -dh-text;
+}
+
+/* ---------- Cabeçalho e títulos ---------- */
+.header {
+    -fx-background-color: -dh-surface;
+    -fx-border-color: -dh-border;
+    -fx-border-width: 0 0 1 0;
+}
+
+.app-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -dh-accent-text;
+}
+
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -dh-text-strong;
+}
+
+.big-number {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -dh-text-strong;
+}
+
+.label {
+    -fx-text-fill: -dh-text;
+}
+
+.label.muted {
+    -fx-text-fill: -dh-text-muted;
+}
+
+.error-text {
+    -fx-text-fill: -dh-error;
+}
+
+.next-label {
+    -fx-text-fill: -dh-warn;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Marca no cabeçalho ---------- */
+.logo-plate {
+    -fx-background-color: -dh-logo-plate;
+    -fx-background-radius: 10;
+    -fx-padding: 6 14 6 14;
+}
+
+/* ---------- Cores de status (tabelas de PR, CI e builds) ---------- */
+.status-cell { -fx-font-weight: bold; }
+.status-ok { -fx-text-fill: -dh-ok; }
+.status-warn { -fx-text-fill: -dh-warn; }
+.status-error { -fx-text-fill: -dh-error; }
+.status-info { -fx-text-fill: -dh-info; }
+.status-muted { -fx-text-fill: -dh-text-muted; }
+.status-text { -fx-text-fill: -dh-text; }
+.status-change { -fx-text-fill: -dh-change; }
+
+/* ---------- Botões ---------- */
+.button {
+    -fx-cursor: hand;
+    -fx-background-radius: 8;
+    -fx-padding: 7 14 7 14;
+}
+
+.btn-primary {
+    -fx-background-color: -dh-accent;
+    -fx-text-fill: -dh-on-accent;
+    -fx-font-weight: bold;
+}
+
+.btn-primary:hover {
+    -fx-background-color: -dh-accent-hover;
+}
+
+.btn-secondary {
+    -fx-background-color: -dh-btn;
+    -fx-text-fill: -dh-btn-text;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: -dh-btn-hover;
+}
+
+.button:disabled {
+    -fx-opacity: 0.5;
+}
+
+/* ---------- Campos de texto ---------- */
+.text-field,
+.password-field,
+.text-area {
+    -fx-background-color: -dh-surface-input;
+    -fx-text-fill: -dh-text;
+    -fx-prompt-text-fill: -dh-text-subtle;
+    -fx-background-radius: 6;
+    -fx-border-color: -dh-border-input;
+    -fx-border-radius: 6;
+    -fx-padding: 6 8 6 8;
+}
+
+.text-area .content {
+    -fx-background-color: -dh-surface-input;
+}
+
+.text-field:focused,
+.text-area:focused {
+    -fx-border-color: -dh-focus;
+}
+
+.combo-box-base,
+.combo-box {
+    -fx-background-color: -dh-surface-input;
+    -fx-border-color: -dh-border-input;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: -dh-text;
+}
+
+.check-box {
+    -fx-text-fill: -dh-text;
+}
+
+/* ---------- Abas ---------- */
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: -dh-text-muted;
+    -fx-font-size: 13px;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: -dh-accent-text;
+    -fx-font-weight: bold;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-background-color: -dh-bg;
+}
+
+/* ---------- Tabelas e listas ---------- */
+.table-view,
+.list-view {
+    -fx-background-color: -dh-surface;
+    -fx-border-color: -dh-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-view .column-header-background,
+.table-view .column-header {
+    -fx-background-color: -dh-surface-head;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -dh-text-head;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: -dh-surface;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -dh-surface-alt;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -dh-selection;
+}
+
+.table-cell {
+    -fx-text-fill: -dh-text;
+    -fx-padding: 6 8 6 8;
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -dh-text;
+    -fx-padding: 8 10 8 10;
+}
+
+.list-cell:filled:selected {
+    -fx-background-color: -dh-selection;
+}
+
+.list-cell:filled:hover {
+    -fx-background-color: -dh-surface-hover;
+}
+
+.list-cell.next-event {
+    -fx-background-color: -dh-warn-bg;
+    -fx-border-color: -dh-warn;
+    -fx-border-width: 0 0 0 3;
+}
+
+.placeholder .label {
+    -fx-text-fill: -dh-text-subtle;
+}
+
+/* ---------- Agenda ---------- */
+.agenda-panel {
+    -fx-background-color: -dh-surface;
+    -fx-border-color: -dh-border;
+    -fx-border-width: 0 0 0 1;
+}
+
+/* ---------- Barra de progresso ---------- */
+.progress-bar {
+    -fx-accent: -dh-progress;
+    -fx-background-color: -dh-surface-input;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-pref-height: 10px;
+}
+
+.progress-bar > .bar {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+
+/* ---------- Barra de status ---------- */
+.status-bar {
+    -fx-background-color: -dh-surface;
+    -fx-border-color: -dh-border;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ---------- Cartões de configuração ---------- */
+.card {
+    -fx-background-color: -dh-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -dh-border;
+    -fx-border-radius: 10;
+    -fx-padding: 16;
+}
+
+.settings-scroll,
+.settings-scroll > .viewport {
+    -fx-background-color: -dh-bg;
+}
+
+/* ---------- Diálogos ---------- */
+.dialog-pane {
+    -fx-background-color: -dh-surface;
+}
+
+.dialog-pane > .content.label,
+.dialog-pane .content .label,
+.dialog-pane .header-panel .label {
+    -fx-text-fill: -dh-text;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: -dh-surface-head;
+}
+
+.dialog-pane > .button-bar > .container {
+    -fx-background-color: -dh-surface;
+}
+
+/* ---------- Scrollbars discretas ---------- */
+.scroll-bar > .thumb {
+    -fx-background-color: -dh-scroll;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar > .track {
+    -fx-background-color: transparent;
+}

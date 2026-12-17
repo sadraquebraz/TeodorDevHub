@@ -1,0 +1,33 @@
+/* Tema Âmbar do Teodor (tons quentes escuros). Paleta completa: sobrescreve todas as variáveis de theme-base.css. */
+.root {
+    -dh-bg: #14100b;
+    -dh-surface: #1d1710;
+    -dh-surface-alt: #231c13;
+    -dh-surface-head: #2a2016;
+    -dh-surface-input: #231c13;
+    -dh-surface-hover: #33271a;
+    -dh-border: #3a2e20;
+    -dh-border-input: #4d3c28;
+    -dh-text: #fef3c7;
+    -dh-text-strong: #fffbeb;
+    -dh-text-head: #fde68a;
+    -dh-text-muted: #c8b48a;
+    -dh-text-subtle: #8a7858;
+    -dh-btn: #3a2c18;
+    -dh-btn-hover: #4d3a1f;
+    -dh-btn-text: #fef3c7;
+    -dh-on-accent: #1c1405;
+    -dh-accent: #f59e0b;
+    -dh-accent-hover: #d97706;
+    -dh-accent-text: #fbbf24;
+    -dh-selection: #78350f;
+    -dh-focus: #f59e0b;
+    -dh-progress: #fb923c;
+    -dh-ok: #bef264;
+    -dh-warn: #fde047;
+    -dh-warn-bg: #4a3a10;
+    -dh-error: #fca5a5;
+    -dh-info: #fcd34d;
+    -dh-change: #fb923c;
+    -dh-scroll: #5a4628;
+}
